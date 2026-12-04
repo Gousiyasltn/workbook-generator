@@ -26,6 +26,8 @@ This Java project generates `.xlsx` workbooks from column definitions supplied t
 
 The `.mcp.json` file configures an MCP client to launch the server using Maven. The `exec-maven-plugin` in `pom.xml` identifies `WorkbookMCPServer` as the Java entry point; the MCP SDK dependency supplies the server and stdio transport APIs.
 
+The server also provides MCP resources: a column-spec schema, a column-types guide, and a placeholder resource. Its `workbook-tools://workbooks/{fileName}` resource template exposes generated workbook contents as CSV.
+
 ## Generating a workbook
 
 Call `generate_workbook` with:

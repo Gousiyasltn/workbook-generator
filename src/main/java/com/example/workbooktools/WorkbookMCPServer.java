@@ -14,7 +14,7 @@ public class WorkbookMCPServer {
             if we use http it is different but here we are using local server */
 
             var server = McpServer.sync(transportProvider)
-            .capabilities(ServerCapabilities.builder().tools(true).build())
+            .capabilities(ServerCapabilities.builder().tools(true).resources(false, false).build())
             .serverInfo("workbook-tools", "0.0.1")
             .build();
 
@@ -22,6 +22,10 @@ public class WorkbookMCPServer {
             server.addTool(WorkbookTools.generateWorkbookTool());
             server.addTool(WorkbookTools.listWorkbooksTool());
             server.addTool(WorkbookTools.clearWorkbookTool());
+            server.addResource(WorkbookResources.dummyResource());
+            server.addResource(WorkbookResources.columnSpecSchemaResource());
+            server.addResource(WorkbookResources.columnTypesGuideResource());
+            server.addResourceTemplate(WorkbookResources.workbookFileInfoResource());
 
     }
 }
